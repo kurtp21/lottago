@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    platform: linux/amd64   # runs through emulation on Apple silicon
+    environment:
+      POSTGRES_USER: parkadmin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: lottago
+    ports:
+      - "127.0.0.1:5433:5432"   # reachable only from your Mac
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./api/db/schema.sql:/docker-entrypoint-initdb.d/20_schema.sql:ro
+
+volumes:
+  dbdata:
