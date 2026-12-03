@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/health,RemoteDisconnected('Remote end closed connection without response'),8,2026-12-03T14:31:12Z,2026-12-03T14:31:13Z
+POST,/parking/search,"ConnectionResetError(54, 'Connection reset by peer')",1,2026-12-03T14:31:13Z,2026-12-03T14:31:13Z
+POST,/parking/search,"ConnectionRefusedError(61, 'Connection refused')",3,2026-12-03T14:31:12Z,2026-12-03T14:31:13Z
+POST,/parking/search,RemoteDisconnected('Remote end closed connection without response'),52,2026-12-03T14:31:12Z,2026-12-03T14:31:13Z

@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/parking/search,HTTPError('500 Server Error: Internal Server Error for url: /parking/search'),9,2026-12-03T14:40:33Z,2026-12-03T14:40:33Z

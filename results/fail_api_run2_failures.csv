@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/health,"ConnectionRefusedError(61, 'Connection refused')",2,2026-12-03T14:34:58Z,2026-12-03T14:34:58Z
+GET,/health,RemoteDisconnected('Remote end closed connection without response'),2,2026-12-03T14:34:58Z,2026-12-03T14:34:58Z
+POST,/parking/search,"ConnectionRefusedError(61, 'Connection refused')",7,2026-12-03T14:34:58Z,2026-12-03T14:34:58Z
+POST,/parking/search,RemoteDisconnected('Remote end closed connection without response'),42,2026-12-03T14:34:58Z,2026-12-03T14:34:59Z
