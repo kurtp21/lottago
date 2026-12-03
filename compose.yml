@@ -11,6 +11,18 @@ services:
     volumes:
       - dbdata:/var/lib/postgresql/data
       - ./api/db/schema.sql:/docker-entrypoint-initdb.d/20_schema.sql:ro
+  api:
+    build: ./api
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - db
+    cpus: "1.0"
+    mem_limit: 512m
 
 volumes:
   dbdata:

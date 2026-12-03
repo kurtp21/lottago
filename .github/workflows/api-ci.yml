@@ -1,0 +1,38 @@
+name: api-ci
+on:
+  pull_request:
+    paths: ["api/**"]
+  push:
+    branches: [main]
+    paths: ["api/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: parkadmin
+          POSTGRES_PASSWORD: ci-password
+          POSTGRES_DB: lottago
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U parkadmin"
+          --health-interval 5s --health-retries 10
+    env:
+      DB_PASSWORD: ci-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r api/requirements.txt
+      - name: Create schema and a test lot
+        run: |
+          URL=postgresql://parkadmin:ci-password@127.0.0.1:5433/lottago
+          psql "$URL" -f api/db/schema.sql
+          psql "$URL" -c "INSERT INTO parking (id, name, geom) VALUES (1, 'CI lot', ST_MakePoint(-106.6702, 52.1332)::geography)"
+      - run: python -m pytest
+        working-directory: api
+      - run: docker build -t lottago-api ./api
